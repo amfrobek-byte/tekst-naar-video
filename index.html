@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Tekst naar Video Generator</h2>
+    <textarea id="prompt" rows="4" cols="50"></textarea><br><br>
+    <button onclick="generate()">Genereer video!</button>
+    <br><br>
+    <div id="output"></div>
+
+<script>
+async function generate() {
+  const prompt = document.getElementById("prompt").value;
+
+  const res = await fetch("https://mijn-video-app.workers.dev", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt }),
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerHTML =
+    `<video controls src="${data.url}"></video>`;
+}
+</script>
+  </body>
+</html>
